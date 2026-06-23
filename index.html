@@ -1,0 +1,685 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>なぜ円安が続くのか | 円キャリー取引と日本経済のしくみ</title>
+  <meta name="description" content="円安の根本原因、過去の円高局面、円キャリー取引を友人に共有しやすい形で解説する1ページサイト。">
+  <style>
+    :root {
+      --ink: #151515;
+      --muted: #5a5f66;
+      --paper: #fbfaf7;
+      --panel: #ffffff;
+      --line: #ded8cd;
+      --accent: #c93232;
+      --accent-dark: #8f2222;
+      --green: #0c7563;
+      --blue: #245e9b;
+      --gold: #b7791f;
+      --shadow: 0 18px 60px rgba(18, 18, 18, 0.12);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "Hiragino Sans", "Yu Gothic", "Yu Gothic UI", "Noto Sans JP", sans-serif;
+      line-height: 1.8;
+      letter-spacing: 0;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    .hero {
+      position: relative;
+      min-height: 92vh;
+      display: grid;
+      align-items: end;
+      overflow: hidden;
+      color: #fff;
+      background: #111;
+    }
+
+    .hero::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.54) 45%, rgba(0, 0, 0, 0.2) 100%),
+        linear-gradient(0deg, rgba(0, 0, 0, 0.74) 0%, rgba(0, 0, 0, 0.04) 48%);
+      z-index: 1;
+    }
+
+    .hero img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .hero-inner {
+      position: relative;
+      z-index: 2;
+      width: min(1120px, calc(100% - 40px));
+      margin: 0 auto;
+      padding: 120px 0 54px;
+    }
+
+    .kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      color: rgba(255, 255, 255, 0.9);
+      font-size: 0.92rem;
+      font-weight: 700;
+    }
+
+    .kicker::before {
+      content: "";
+      width: 42px;
+      height: 2px;
+      background: var(--accent);
+    }
+
+    h1 {
+      max-width: 860px;
+      margin: 18px 0 18px;
+      font-size: clamp(2.2rem, 6vw, 5.6rem);
+      line-height: 1.06;
+      letter-spacing: 0;
+    }
+
+    .hero-lead {
+      max-width: 720px;
+      margin: 0;
+      color: rgba(255, 255, 255, 0.88);
+      font-size: clamp(1.02rem, 2vw, 1.28rem);
+    }
+
+    .nav {
+      position: sticky;
+      top: 0;
+      z-index: 5;
+      background: rgba(251, 250, 247, 0.92);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav-inner {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding: 12px 0;
+    }
+
+    .nav a {
+      flex: 0 0 auto;
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 700;
+      font-size: 0.9rem;
+      padding: 7px 12px;
+      border: 1px solid transparent;
+    }
+
+    .nav a:hover {
+      color: var(--accent-dark);
+      border-color: var(--line);
+      background: #fff;
+    }
+
+    main {
+      width: min(1120px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    section {
+      padding: 72px 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .section-heading {
+      display: grid;
+      grid-template-columns: minmax(0, 0.92fr) minmax(280px, 0.68fr);
+      gap: 56px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+
+    h2 {
+      margin: 0;
+      font-size: clamp(1.7rem, 3.4vw, 3.3rem);
+      line-height: 1.18;
+      letter-spacing: 0;
+    }
+
+    h3 {
+      margin: 0 0 12px;
+      font-size: 1.24rem;
+      line-height: 1.4;
+      letter-spacing: 0;
+    }
+
+    p {
+      margin: 0 0 18px;
+    }
+
+    .muted {
+      color: var(--muted);
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 1.08rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .two-col {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 28px;
+      align-items: start;
+    }
+
+    .card {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 8px 24px rgba(20, 20, 20, 0.05);
+    }
+
+    .card strong,
+    .highlight strong {
+      color: var(--accent-dark);
+    }
+
+    .summary {
+      background: #191919;
+      color: #fff;
+      border: 0;
+      box-shadow: var(--shadow);
+    }
+
+    .summary p {
+      color: rgba(255, 255, 255, 0.82);
+    }
+
+    .formula {
+      display: grid;
+      gap: 12px;
+      margin-top: 18px;
+    }
+
+    .formula-row {
+      display: grid;
+      grid-template-columns: 92px 1fr;
+      gap: 12px;
+      align-items: center;
+      padding: 14px;
+      background: #f4f0e8;
+      border: 1px solid var(--line);
+    }
+
+    .formula-row b {
+      color: var(--accent-dark);
+    }
+
+    .flow {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      margin: 22px 0 8px;
+    }
+
+    .step {
+      min-height: 112px;
+      display: grid;
+      align-content: center;
+      gap: 6px;
+      padding: 14px;
+      background: #fff;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .step:not(:last-child)::after {
+      content: "→";
+      position: absolute;
+      right: -15px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--accent);
+      font-weight: 800;
+      z-index: 2;
+    }
+
+    .step b {
+      color: var(--accent-dark);
+      font-size: 0.93rem;
+    }
+
+    .step span {
+      color: var(--muted);
+      font-size: 0.9rem;
+      line-height: 1.55;
+    }
+
+    .compare {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      border: 1px solid var(--line);
+      background: #fff;
+      border-radius: 8px;
+      overflow: hidden;
+      margin-top: 20px;
+    }
+
+    .compare > div {
+      padding: 24px;
+    }
+
+    .compare > div + div {
+      border-left: 1px solid var(--line);
+    }
+
+    .tag {
+      display: inline-flex;
+      align-items: center;
+      padding: 4px 10px;
+      margin-bottom: 12px;
+      font-size: 0.82rem;
+      font-weight: 800;
+      color: #fff;
+      background: var(--accent-dark);
+    }
+
+    .tag.blue {
+      background: var(--blue);
+    }
+
+    .tag.green {
+      background: var(--green);
+    }
+
+    .mini-chart {
+      display: grid;
+      gap: 12px;
+      margin: 18px 0;
+    }
+
+    .bar {
+      display: grid;
+      grid-template-columns: 84px 1fr 52px;
+      gap: 12px;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .track {
+      height: 16px;
+      background: #ece6dc;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .fill {
+      height: 100%;
+      background: var(--accent);
+      border-radius: 999px;
+    }
+
+    .fill.blue {
+      background: var(--blue);
+    }
+
+    .fill.green {
+      background: var(--green);
+    }
+
+    .highlight {
+      margin-top: 24px;
+      padding: 24px;
+      border-left: 5px solid var(--accent);
+      background: #fff;
+      box-shadow: 0 8px 24px rgba(20, 20, 20, 0.05);
+    }
+
+    .math-box {
+      display: grid;
+      gap: 12px;
+      background: #242424;
+      color: #fff;
+      padding: 20px;
+      border-radius: 8px;
+      margin: 18px 0;
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+      line-height: 1.65;
+      font-size: 0.94rem;
+    }
+
+    .math-box span {
+      color: rgba(255, 255, 255, 0.74);
+    }
+
+    .timeline {
+      display: grid;
+      gap: 14px;
+      margin-top: 22px;
+    }
+
+    .era {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      gap: 18px;
+      padding: 18px 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .era b {
+      color: var(--accent-dark);
+    }
+
+    .footer-note {
+      padding: 44px 0 70px;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    @media (max-width: 860px) {
+      .hero {
+        min-height: 86vh;
+      }
+
+      .hero-inner {
+        width: min(100% - 28px, 720px);
+        padding-bottom: 38px;
+      }
+
+      main,
+      .nav-inner {
+        width: min(100% - 28px, 720px);
+      }
+
+      section {
+        padding: 54px 0;
+      }
+
+      .section-heading,
+      .two-col,
+      .grid,
+      .compare {
+        grid-template-columns: 1fr;
+        gap: 18px;
+      }
+
+      .compare > div + div {
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .flow {
+        grid-template-columns: 1fr;
+      }
+
+      .step {
+        min-height: auto;
+      }
+
+      .step:not(:last-child)::after {
+        content: "↓";
+        right: 50%;
+        top: auto;
+        bottom: -22px;
+        transform: translateX(50%);
+      }
+
+      .era {
+        grid-template-columns: 1fr;
+        gap: 4px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <img src="assets/yen-dollar-hero.png" alt="円とドル、金融市場の流れを表すヒーロー画像">
+    <div class="hero-inner">
+      <div class="kicker">円安を経済学でほどく</div>
+      <h1>なぜ円安はここまで続いているのか</h1>
+      <p class="hero-lead">金利差、貿易赤字、生産性、円キャリー取引。バラバラに見える話を「世界のお金がどの通貨を持ちたいか」という一本の線で整理します。</p>
+    </div>
+  </header>
+
+  <nav class="nav" aria-label="ページ内ナビゲーション">
+    <div class="nav-inner">
+      <a href="#core">根本原因</a>
+      <a href="#assets">通貨の魅力</a>
+      <a href="#carry">円キャリー取引</a>
+      <a href="#trade">貿易と所得</a>
+      <a href="#history">過去の円高</a>
+      <a href="#summary">まとめ</a>
+    </div>
+  </nav>
+
+  <main>
+    <section id="core">
+      <div class="section-heading">
+        <div>
+          <h2>円安の根っこは「円よりドルを持ちたい」力</h2>
+        </div>
+        <p class="lead">為替は旅行の両替レートというより、世界中の投資家・企業・金融機関が「どの通貨建てで資産を持つか」を選んだ結果として動きます。</p>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <span class="tag">1</span>
+          <h3>米国金利が高い</h3>
+          <p>ドル建ての短期商品、米国債、MMFなどの利回りが高いと、ドルで資金を置く魅力が増します。</p>
+        </article>
+        <article class="card">
+          <span class="tag blue">2</span>
+          <h3>日本の金利は低い</h3>
+          <p>日銀が利上げしても、米国との差が大きく残るなら、円は「低利で調達できる通貨」として使われやすくなります。</p>
+        </article>
+        <article class="card">
+          <span class="tag green">3</span>
+          <h3>円高期待が弱い</h3>
+          <p>将来大きく円高に戻ると見られていなければ、ドルを持つリスクが小さく見え、円売りが続きやすくなります。</p>
+        </article>
+      </div>
+
+      <div class="highlight">
+        <p><strong>一文で言うと：</strong>今の円安は、日本が単に弱くなったという話ではなく、世界のお金の流れから見て、円よりドルを持つほうが有利だと見られている状態です。</p>
+      </div>
+    </section>
+
+    <section id="assets">
+      <div class="section-heading">
+        <div>
+          <h2>「ドルを持つ」とは、現金を握ることではない</h2>
+        </div>
+        <p class="lead">ドル紙幣を持っても米国金利はもらえません。ここでいう「ドルを持つ魅力」は、ドル建て資産で運用したときの期待リターンです。</p>
+      </div>
+
+      <div class="formula">
+        <div class="formula-row">
+          <b>ドル圏</b>
+          <span>米国債、ドル預金、MMF、米国株、社債、不動産、事業投資などで得られそうなリターン</span>
+        </div>
+        <div class="formula-row">
+          <b>円圏</b>
+          <span>日本国債、円預金、日本株、国内不動産、国内事業投資などで得られそうなリターン</span>
+        </div>
+      </div>
+
+      <div class="two-col" style="margin-top: 28px;">
+        <article class="card">
+          <h3>これは厳密な計算式ではない</h3>
+          <p>「ドルを持つ魅力 = 米国金利 + ドル資産の期待収益」という表現は、現金保有の計算式ではありません。投資家が通貨圏を比較するときの概念図です。</p>
+        </article>
+        <article class="card">
+          <h3>為替の変化も込みで考える</h3>
+          <p>米国債の利回りが高くても、将来大きく円高になるなら損をするかもしれません。逆に、円高に戻る見込みが弱ければ、ドル資産の魅力はさらに強くなります。</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="carry">
+      <div class="section-heading">
+        <div>
+          <h2>円キャリー取引は「円を借りて、円を売る」取引</h2>
+        </div>
+        <p class="lead">円を借りるだけなら円高ではありません。借りた円を売ってドルなどの高利回り資産を買うため、取引開始時には円安圧力になります。</p>
+      </div>
+
+      <div class="flow" aria-label="円キャリー取引の流れ">
+        <div class="step"><b>1. 円を借りる</b><span>低い金利で資金調達する</span></div>
+        <div class="step"><b>2. 円を売る</b><span>借りた円をドルなどに替える</span></div>
+        <div class="step"><b>3. 外貨資産を買う</b><span>米国債や外貨建て商品を持つ</span></div>
+        <div class="step"><b>4. 利回りを得る</b><span>金利差や運用益を狙う</span></div>
+        <div class="step"><b>5. 円に戻して返す</b><span>最後は円を買い戻して返済する</span></div>
+      </div>
+
+      <div class="two-col" style="margin-top: 34px;">
+        <article class="card">
+          <h3>円安なら利益が増えやすい</h3>
+          <div class="math-box">
+            <div>1ドル = 100円で100円を借りる</div>
+            <div>100円を売って1ドルを買う</div>
+            <div>1ドルが1年後に1.05ドルになる</div>
+            <span>もし1ドル=110円なら、1.05ドルは115.5円。返済101円を大きく上回る。</span>
+          </div>
+          <p>円キャリーをしている人にとって、円安は追い風です。金利差だけでなく、為替差益も出るからです。</p>
+        </article>
+        <article class="card">
+          <h3>怖いのは急な円高</h3>
+          <div class="math-box">
+            <div>1ドル = 95円まで円高になる</div>
+            <div>1.05ドル = 99.75円</div>
+            <div>返済額 = 101円</div>
+            <span>金利差を得ても、為替差損で損になる。</span>
+          </div>
+          <p>円キャリー取引は「円高にならないことに賭ける取引」です。混み合った後の巻き戻しは、円高を急加速させます。</p>
+        </article>
+      </div>
+
+      <div class="highlight">
+        <p><strong>参加者：</strong>ヘッジファンド、マクロファンド、個人FX、銀行・証券の顧客取引、海外資産を買う日本の機関投資家など。全員が銀行から円を借りているわけではなく、先物、為替フォワード、スワップ、FX証拠金などで同じ経済効果を作ることも多いです。</p>
+      </div>
+    </section>
+
+    <section id="trade">
+      <div class="section-heading">
+        <div>
+          <h2>貿易赤字だけではなく、「稼ぎ方の変化」も効いている</h2>
+        </div>
+        <p class="lead">日本は海外資産から大きな所得を得る国です。ただ、その所得がすぐ円に換えられるとは限りません。</p>
+      </div>
+
+      <div class="compare">
+        <div>
+          <span class="tag green">昔の日本</span>
+          <h3>輸出で稼ぎ、外貨を円に戻す</h3>
+          <p>自動車、電機、機械などを海外に売り、ドルなどを受け取り、それを円に戻す流れが強くありました。これは自然な円買い圧力になります。</p>
+        </div>
+        <div>
+          <span class="tag">今の日本</span>
+          <h3>海外で稼ぐが、円に戻りにくい</h3>
+          <p>海外子会社の利益や投資収益は、現地で再投資されたり外貨資産として持たれたりします。日本全体では稼いでいても、為替市場で円買いになりにくいことがあります。</p>
+        </div>
+      </div>
+
+      <div class="mini-chart" aria-label="円安要因のイメージ">
+        <div class="bar"><span>金利差</span><div class="track"><div class="fill" style="width: 88%;"></div></div><span>強い</span></div>
+        <div class="bar"><span>貿易構造</span><div class="track"><div class="fill blue" style="width: 70%;"></div></div><span>中強</span></div>
+        <div class="bar"><span>成長期待</span><div class="track"><div class="fill green" style="width: 58%;"></div></div><span>中</span></div>
+      </div>
+      <p class="muted">上のバーは実測値ではなく、理解のためのイメージです。円安は一つの原因ではなく、複数の力が同じ方向を向いたときに続きやすくなります。</p>
+    </section>
+
+    <section id="history">
+      <div class="section-heading">
+        <div>
+          <h2>昔は低金利でも円高だった。なぜ今と違うのか</h2>
+        </div>
+        <p class="lead">低金利だけで為替は決まりません。2008年から2011年ごろの超円高は、世界金融危機、日米金利差の縮小、円キャリーの巻き戻し、デフレが重なりました。</p>
+      </div>
+
+      <div class="timeline">
+        <div class="era">
+          <b>1985年以降</b>
+          <div>
+            <h3>プラザ合意とドル高是正</h3>
+            <p>主要国がドル高を是正する方向で協調し、長い円高トレンドの起点の一つになりました。</p>
+          </div>
+        </div>
+        <div class="era">
+          <b>2008-2011年</b>
+          <div>
+            <h3>金融危機と円キャリーの巻き戻し</h3>
+            <p>米国もゼロ金利に近づき、日米金利差が縮小。リスク回避で海外資産が売られ、円の借金を返すための円買いが起きました。</p>
+          </div>
+        </div>
+        <div class="era">
+          <b>デフレ期</b>
+          <div>
+            <h3>名目金利は低くても実質金利は残る</h3>
+            <p>物価が下がるなら、円の購買力は保たれます。名目金利がゼロでも、デフレ下では円を持つ魅力が完全には消えません。</p>
+          </div>
+        </div>
+        <div class="era">
+          <b>現在</b>
+          <div>
+            <h3>インフレ下の低金利と大きな日米差</h3>
+            <p>米国金利が高く、日本の利上げが限定的なら、円を売ってドル資産を持つ力が残ります。貿易・所得構造の変化も円買いを弱めています。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="summary">
+      <div class="section-heading">
+        <div>
+          <h2>最後に、いちばん短いまとめ</h2>
+        </div>
+        <p class="lead">円安は「日本が弱いから」だけではありません。金利、成長期待、資本移動、貿易構造、投資家のポジションが重なった結果です。</p>
+      </div>
+
+      <article class="card summary">
+        <h3>今の円安の芯</h3>
+        <p>ドルを持つ理由は多く、円を持つ理由は以前より弱い。だから円は売られやすい。</p>
+        <h3>円キャリー取引の役割</h3>
+        <p>低金利の円を売って高利回りの外貨資産を買う取引。うまくいく間は円安を増幅し、逆回転すると急な円高を起こしやすい。</p>
+        <h3>昔の円高との違い</h3>
+        <p>昔は米国も低金利で、危機時の円買い戻し、貿易黒字、デフレが円を支えました。今はその条件がかなり変わっています。</p>
+      </article>
+    </section>
+
+    <div class="footer-note">
+      <p>このページは、友人に共有しやすいように円安の仕組みを簡略化してまとめたものです。実際の為替は、政策、インフレ、地政学、需給、投資家心理によって短期的に大きく動きます。</p>
+    </div>
+  </main>
+</body>
+</html>
